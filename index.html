@@ -16,7 +16,7 @@
 :root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
 /* preloader — logo on white bg, scales up then page reveals */
 .preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.preloader img{height:48px;width:auto;opacity:0;animation:logoEnter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.preloader img{height:48px;width:auto;opacity:0;filter:brightness(0);animation:logoEnter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards}
 .preloader.done{animation:preloaderOut .7s .1s ease forwards}
 @keyframes logoEnter{0%{opacity:0;transform:scale(.85)}40%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
 @keyframes preloaderOut{to{opacity:0;visibility:hidden;pointer-events:none}}
