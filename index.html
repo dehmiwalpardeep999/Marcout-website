@@ -14,19 +14,12 @@
    COLOUR and TYPE: white + pastel aura, ink #19171B, cobalt CTA gradient; Geist + Instrument Serif
    LAYOUT: glass pill nav, left hero, marquee, reveal text, cards, dark services, logos, CTA, footer */
 :root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
-/* preloader — logo on white bg, scales up then page reveals */
-.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center}
-.preloader img{height:72px;width:auto;opacity:0;filter:brightness(0);animation:logoEnter 2s .2s cubic-bezier(.16,1,.3,1) forwards}
-.preloader.done .preloader-inner{animation:logoShrink .8s cubic-bezier(.4,0,.2,1) forwards}
-.preloader.done{animation:preloaderOut .5s .6s ease forwards}
-.preloader-inner{display:flex;align-items:center;justify-content:center}
-@keyframes logoEnter{0%{opacity:0;transform:translateY(30px) scale(.8)}30%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes logoShrink{to{transform:scale(.7);opacity:0;filter:blur(6px)}}
-@keyframes preloaderOut{to{opacity:0;visibility:hidden;pointer-events:none}}
-body.loading{overflow:hidden}
-body.loading header,body.loading main,body.loading footer,body.loading .aura,body.loading .ticks{opacity:0}
-body.reveal header,body.reveal main,body.reveal footer,body.reveal .aura,body.reveal .ticks{animation:contentIn .8s ease forwards}
-@keyframes contentIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* preloader — microdose style: letters fade+blur in, then slide up to reveal */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;will-change:transform,opacity}
+.preloader-logo{display:flex;gap:1px;opacity:1}
+.pl-char{display:inline-block;opacity:0;transform:translateY(8px);filter:blur(6px);font-family:Geist,-apple-system,sans-serif;font-size:clamp(28px,5vw,42px);font-weight:600;letter-spacing:-.04em;color:var(--ink)}
+body.is-loading{overflow:hidden}
+body.is-loading header,body.is-loading main,body.is-loading footer,body.is-loading .aura,body.is-loading .ticks{opacity:0;transform:translateY(40px);filter:blur(8px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -216,9 +209,9 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bi{opacity:1;filter:none;transform:none}}
 </style>
 </head>
-<body class="loading">
+<body class="is-loading">
 <div class="preloader" id="preloader">
-  <div class="preloader-inner"><img src="assets/brand/logo.png" alt="Marcout"></div>
+  <div class="preloader-logo"><span class="pl-char">m</span><span class="pl-char">a</span><span class="pl-char">r</span><span class="pl-char">c</span><span class="pl-char">o</span><span class="pl-char">u</span><span class="pl-char">t</span></div>
 </div>
 <div class="aura"></div>
 <div class="ticks" id="ticks"></div>
@@ -423,8 +416,32 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){planes.forEach((p,i)=>{const l=lay[i];if(!l)return;gsap.set(p,{xPercent:-50,yPercent:-50,x:l[0]*xs,y:l[1]*ys,z:-120,scale:.72,rotationZ:l[13],visibility:'visible',opacity:.4});p.querySelector('.pb').style.opacity=0})}
 }
-/* preloader — logo appears on white, then page content fades in */
-window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading');document.body.classList.add('reveal')},1800)});
+/* preloader — microdose style: chars blur-in, then slide up to reveal page */
+(function(){
+var preloader=document.getElementById('preloader');
+if(!preloader||typeof gsap==='undefined')return;
+var chars=preloader.querySelectorAll('.pl-char');
+var EASE_FADE='cubic-bezier(0.43,0.98,0.87,1)';
+var EASE_SLIDE='cubic-bezier(0,-0.18,0,1)';
+gsap.to(chars,{opacity:1,y:0,filter:'blur(0px)',duration:0.45,ease:EASE_FADE,stagger:0.03,delay:0.2,
+  onComplete:function(){
+    gsap.to(preloader,{yPercent:-100,duration:1.2,ease:EASE_SLIDE,delay:0.6,
+      onStart:function(){
+        gsap.to(chars,{opacity:0,filter:'blur(6px)',y:-12,duration:0.3,stagger:0.02,ease:'power2.in'});
+        gsap.to(preloader,{opacity:0,duration:0.3,ease:'power1.in'});
+        setTimeout(function(){
+          gsap.to('header',{opacity:1,y:0,filter:'blur(0px)',duration:0.8,ease:EASE_FADE,delay:0.05});
+          gsap.to('main',{opacity:1,y:0,filter:'blur(0px)',duration:0.9,ease:EASE_FADE,delay:0.1});
+          gsap.to('footer',{opacity:1,y:0,filter:'blur(0px)',duration:0.8,ease:EASE_FADE,delay:0.15});
+          gsap.to('.aura,.ticks',{opacity:1,y:0,filter:'none',duration:0.6,ease:EASE_FADE,delay:0});
+          document.body.classList.remove('is-loading');
+        },300);
+      },
+      onComplete:function(){preloader.remove()}
+    });
+  }
+});
+})();
 }</script>
 </body>
 </html>
