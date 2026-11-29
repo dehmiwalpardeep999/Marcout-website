@@ -14,15 +14,16 @@
    COLOUR and TYPE: white + pastel aura, ink #19171B, cobalt CTA gradient; Geist + Instrument Serif
    LAYOUT: glass pill nav, left hero, marquee, reveal text, cards, dark services, logos, CTA, footer */
 :root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
-/* preloader */
-.preloader{position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
-.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-.preloader img{height:36px;width:auto;opacity:0;filter:brightness(0) invert(1);animation:logoIn 1.2s .2s ease forwards}
-.preloader .loader-line{position:absolute;bottom:40%;left:50%;transform:translateX(-50%);width:60px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-.preloader .loader-line::after{content:"";position:absolute;inset:0;background:#fff;border-radius:2px;animation:lineLoad 1.4s .3s ease-in-out forwards;transform-origin:left;transform:scaleX(0)}
-@keyframes logoIn{0%{opacity:0;transform:translateY(12px) scale(.95)}50%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes lineLoad{to{transform:scaleX(1)}}
+/* preloader — logo on white bg, scales up then page reveals */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.preloader img{height:48px;width:auto;opacity:0;animation:logoEnter 1.6s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.preloader.done{animation:preloaderOut .7s .1s ease forwards}
+@keyframes logoEnter{0%{opacity:0;transform:scale(.85)}40%{opacity:1;transform:scale(1)}100%{opacity:1;transform:scale(1)}}
+@keyframes preloaderOut{to{opacity:0;visibility:hidden;pointer-events:none}}
 body.loading{overflow:hidden}
+body.loading header,body.loading main,body.loading footer,body.loading .aura,body.loading .ticks{opacity:0}
+body.reveal header,body.reveal main,body.reveal footer,body.reveal .aura,body.reveal .ticks{animation:contentIn .8s ease forwards}
+@keyframes contentIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -162,7 +163,7 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 .team img.ph{width:100%;object-fit:cover;display:block;background:#EDEDF0}
 .who img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .lg img,.lc img{height:28px;width:auto;max-width:100%;display:block;margin:0 auto;opacity:.5;transition:opacity .3s}.lg span:hover img{opacity:1}
-.logo img{height:22px;width:auto;display:block}
+.logo img{height:28px;width:auto;display:block}
 .sig img{height:54px;width:auto;display:block;margin-bottom:8px}
 /* blur-in */
 .bi{opacity:0;filter:blur(10px);transform:translateY(20px);transition:all .9s cubic-bezier(.2,.7,.2,1)}.bi.in{opacity:1;filter:none;transform:none}
@@ -215,7 +216,6 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 <body class="loading">
 <div class="preloader" id="preloader">
   <img src="assets/brand/logo.png" alt="Marcout">
-  <div class="loader-line"></div>
 </div>
 <div class="aura"></div>
 <div class="ticks" id="ticks"></div>
@@ -420,8 +420,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){planes.forEach((p,i)=>{const l=lay[i];if(!l)return;gsap.set(p,{xPercent:-50,yPercent:-50,x:l[0]*xs,y:l[1]*ys,z:-120,scale:.72,rotationZ:l[13],visibility:'visible',opacity:.4});p.querySelector('.pb').style.opacity=0})}
 }
-/* preloader */
-window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading')},1800)});
+/* preloader — logo appears on white, then page content fades in */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading');document.body.classList.add('reveal')},1800)});
 }</script>
 </body>
 </html>
