@@ -37,8 +37,8 @@ a{color:inherit;text-decoration:none}
 header{position:fixed;top:14px;left:0;right:0;z-index:50}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .logo{font-weight:600;font-size:17px;letter-spacing:-.04em}.logo span{font-weight:400}
-.pill{display:flex;align-items:center;gap:4px;padding:2px 2px 2px 3px;border-radius:30px;background:rgba(232,232,236,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.pill a.l{padding:14px 22px;font-size:14px;border-radius:30px;transition:background .2s}
+.pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgba(232,232,236,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill a.l{padding:10px 16px;font-size:14px;border-radius:20px;transition:background .2s}
 .pill a.l:hover{background:#fff}
 sup{font-size:9px;color:var(--mut);margin-left:3px;vertical-align:super}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:24px;background:var(--cta);color:#fff;font-size:15px;font-weight:500;box-shadow:0 6px 18px -6px rgba(37,48,220,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
@@ -312,7 +312,7 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 const $=s=>document.querySelector(s);
 /* typing hero */
 const words=['fashion labels','fine jewellery','luxury fragrance','D2C founders'];let wi=0,ci=0,del=false;const T=$('#type');
-const tick=()=>{const w=words[wi];T.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(tick,2000)}else if(ci>0)ci--;else{del=false;wi=(wi+1)%words.length}setTimeout(tick,del?20:35)};tick();
+const tick=()=>{const w=words[wi];T.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(tick,1600)}else if(ci>0)ci--;else{del=false;wi=(wi+1)%words.length}setTimeout(tick,del?20:35)};tick();
 /* ================= ASSETS — replace files in /assets with the same names ================= */
 const A='assets/';
 const HERO=Array.from({length:16},(_,i)=>`${A}hero/hero-${String(i+1).padStart(2,'0')}.webp`);
