@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services | Marcout</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(40vw 30vw at 95% 0%,#E9DDFF 0,transparent 70%),
+ radial-gradient(35vw 30vw at 0% 30%,#FFE1EA 0,transparent 70%),
+ radial-gradient(35vw 30vw at 100% 60%,#FFE6D2 0,transparent 70%),
+ radial-gradient(30vw 25vw at 20% 100%,#E4E9FF 0,transparent 70%)}
+.aura::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:160px 160px;opacity:.35;mask:linear-gradient(#000,transparent 70%)}
+header{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:600;font-size:17px;letter-spacing:-.04em}
+.pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgba(232,232,236,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill a.l{padding:10px 16px;font-size:14px;border-radius:20px;transition:background .2s}
+.pill a.l:hover{background:#fff}
+sup{font-size:9px;color:var(--mut);margin-left:3px;vertical-align:super}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:24px;background:var(--cta);color:#fff;font-size:15px;font-weight:500;box-shadow:0 6px 18px -6px rgba(37,48,220,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:11px 20px;font-size:14px}
+.logo img{height:22px;width:auto;display:block}
+@media(max-width:760px){.pill a.l{display:none}}
+
+.page-hero{padding:170px 0 80px}
+.page-hero .tag{display:inline-block;background:#2A2A2E;color:#fff;font-size:12px;padding:5px 12px;border-radius:20px;margin-bottom:22px}
+.page-hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:400;letter-spacing:-.06em;line-height:1.05;margin:0 0 24px;max-width:18ch}
+.page-hero p{max-width:640px;color:var(--mut);font-size:16px;line-height:1.6;margin:0}
+
+/* services — microdose "Capabilities" layout */
+.svc-section{padding:80px 0 120px}
+.svc-section h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 60px;text-wrap:balance}
+.svc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+.si{padding:40px 0;border-top:1px solid var(--line)}
+.si .n{font-size:13px;color:var(--mut);font-weight:500}.si h3{font-size:28px;font-weight:400;letter-spacing:-.05em;margin:8px 0 12px}
+.si p{color:var(--mut);margin:0 0 20px;max-width:440px;font-size:15px;line-height:1.6}
+.si ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.si li::before{content:"\2713";margin-right:10px;color:var(--ink)}
+.stick{position:sticky;top:110px;height:min(560px,75vh);border-radius:18px;background:linear-gradient(160deg,#EEF0F6,#C9CEDB);display:grid;place-items:center;overflow:hidden}
+.stick{perspective:1200px}
+.sv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out}
+.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.sv video.on{opacity:1}
+.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.sv img.on{opacity:1}
+
+/* process */
+.process{padding:0 0 120px}
+.process h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 50px}
+.proc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.proc-grid .step{border-top:1px solid var(--line);padding-top:20px}
+.proc-grid .num{font-size:12px;color:var(--mut);font-weight:500;margin-bottom:8px}
+.proc-grid h3{font-size:18px;font-weight:500;letter-spacing:-.03em;margin:0 0 8px}
+.proc-grid p{color:var(--mut);font-size:14px;margin:0;line-height:1.5}
+
+.cta{text-align:center;padding:120px 0 140px}
+.cta h2{font-size:clamp(38px,6vw,76px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 14px}
+.cta p{color:var(--mut);margin:0 0 30px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px}
+footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer a{display:block;margin-bottom:8px}
+.big{font-size:clamp(64px,17vw,240px);font-weight:600;letter-spacing:-.08em;line-height:.8;margin-top:60px;color:#EDEDF0;text-align:center;user-select:none}
+.copy{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:20px;flex-wrap:wrap;gap:8px}
+
+.bi{opacity:0;filter:blur(10px);transform:translateY(20px);transition:all .9s cubic-bezier(.2,.7,.2,1)}.bi.in{opacity:1;filter:none;transform:none}
+
+@media(max-width:860px){.svc-g{grid-template-columns:1fr}.stick{display:none}}
+@media(max-width:767px){
+ .page-hero{padding:120px 0 50px}
+ .page-hero h1{font-size:clamp(28px,8vw,42px)}
+ .svc-section{padding:40px 0 80px}
+ .si h3{font-size:22px}
+ .proc-grid{grid-template-columns:1fr 1fr;gap:20px}
+ .cta{padding:70px 0 90px}
+ .cta h2{font-size:clamp(30px,9vw,48px)}
+ .fg{grid-template-columns:1fr;gap:24px}
+ .big{font-size:clamp(48px,16vw,120px);margin-top:40px}
+}
+@media(max-width:480px){.proc-grid{grid-template-columns:1fr}}
+@media(min-width:768px) and (max-width:1024px){
+ .fg{grid-template-columns:1fr 1fr}
+ .proc-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="aura"></div>
+
+<header><div class="wrap nav">
+  <a href="index.html" class="logo"><img src="assets/brand/logo.png" alt="Marcout"></a>
+  <nav class="pill">
+    <a class="l" href="about.html">About us<sup>01</sup></a>
+    <a class="l" href="index.html#work">Case Studies<sup>02</sup></a>
+    <a class="l" href="services.html">Services<sup>03</sup></a>
+    <a class="l" href="index.html#lab">Lab<sup>04</sup></a>
+    <a class="btn sm" href="contact.html">Book a call</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="wrap page-hero">
+  <span class="tag">Services</span>
+  <h1>Capabilities that scale <span class="serif">with you.</span></h1>
+  <p>End-to-end growth solutions for luxury fashion, fine jewellery and fragrance brands. From paid media to Shopify stores to SEO.</p>
+</section>
+
+<section class="wrap svc-section">
+  <h2 class="bi">What we <span class="serif">do</span></h2>
+  <div class="svc-g">
+    <div>
+      <div class="si bi" data-i="0">
+        <div class="n">01/</div>
+        <h3>Performance Marketing</h3>
+        <p>Data-driven paid media campaigns across platforms engineered to maximize ROAS and scale revenue.</p>
+        <ul>
+          <li>Meta Ads</li>
+          <li>Google Ads & Shopping</li>
+          <li>Creative strategy & testing</li>
+          <li>Audience & funnel planning</li>
+          <li>Tracking, pixels & attribution</li>
+          <li>Weekly reporting</li>
+        </ul>
+      </div>
+      <div class="si bi" data-i="1">
+        <div class="n">02/</div>
+        <h3>Website Design & Development</h3>
+        <p>Conversion-focused websites that reflect your brand and turn visitors into customers.</p>
+        <ul>
+          <li>Shopify theme customisation</li>
+          <li>Custom Liquid sections</li>
+          <li>UI/UX & store design</li>
+          <li>Product data & catalogue setup</li>
+          <li>Speed & CRO optimisation</li>
+          <li>App & WhatsApp integrations</li>
+        </ul>
+      </div>
+      <div class="si bi" data-i="2">
+        <div class="n">03/</div>
+        <h3>Search Engine Optimization</h3>
+        <p>Sustainable organic growth through technical SEO, content, and authority building.</p>
+        <ul>
+          <li>Technical audits</li>
+          <li>Keyword & content strategy</li>
+          <li>Collection & product SEO</li>
+          <li>Link building</li>
+          <li>Local SEO</li>
+          <li>Monthly ranking reports</li>
+        </ul>
+      </div>
+      <div class="si bi" data-i="3">
+        <div class="n">04/</div>
+        <h3>Social Media Marketing</h3>
+        <p>Building brand presence and community across social platforms that drives real engagement.</p>
+        <ul>
+          <li>Content calendars</li>
+          <li>Reels & static creatives</li>
+          <li>Influencer collaborations</li>
+          <li>Community management</li>
+          <li>Brand shoots direction</li>
+          <li>Social analytics</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stick" id="stick">
+      <div class="sv" id="stickV"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap process">
+  <h2 class="bi">Our <span class="serif">process</span></h2>
+  <div class="proc-grid bi">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Discovery</h3>
+      <p>We audit your brand, competitors and data to understand where the real growth opportunities are.</p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Strategy</h3>
+      <p>A tailored growth plan built around your goals, budget and audience with clear KPIs.</p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Execution</h3>
+      <p>We launch campaigns, build stores and implement SEO with weekly check-ins and transparent reporting.</p>
+    </div>
+    <div class="step">
+      <div class="num">04</div>
+      <h3>Optimisation</h3>
+      <p>Continuous testing and refinement. Every rupee is tracked and every decision is data-driven.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap cta">
+  <h2 class="bi">Ready to <span class="serif">grow?</span></h2>
+  <p class="bi">Let's talk about your brand and how we can scale it. A free 25-minute audit call, no pressure.</p>
+  <a class="btn" href="contact.html">Book a free call</a>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a href="index.html" class="logo"><img src="assets/brand/logo.png" alt="Marcout"></a><p style="color:var(--mut);max-width:280px">Performance marketing, Shopify development and SEO for luxury brands.</p></div>
+    <div><h5>Studio</h5><a href="about.html">About us</a><a href="index.html#work">Case studies</a><a href="index.html#lab">Lab</a><a href="#">Blogs</a></div>
+    <div><h5>Services</h5><a href="services.html">Performance</a><a href="services.html">Web & Shopify</a><a href="services.html">SEO</a><a href="services.html">Social</a></div>
+    <div><h5>Contact</h5><a href="mailto:pardeep@marcout.com">pardeep@marcout.com</a><a href="tel:+919811419605">+91 98114 19605</a><span style="color:var(--mut)">Fourth Floor, 419A, Arcadia, South City II, Sector 49, Gurugram, Haryana 122001</span></div>
+  </div>
+  <div class="big">marcout</div>
+  <div class="copy"><span>&copy; 2026 Marcout. All rights reserved.</span><span>Shopify &middot; Meta &middot; Google Ads &middot; Interakt partners</span></div>
+</div></footer>
+
+<script>
+const A='assets/';
+const vids=[...document.querySelectorAll('#stickV video')],imgs=[...document.querySelectorAll('#stickV img')];
+const media=[];
+const S=4;
+for(let i=0;i<S;i++){const k=String(i+1).padStart(2,'0');
+ const v=document.createElement('video');v.src=`${A}services/service-${k}.mp4`;v.poster=`${A}services/service-${k}.webp`;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.preload='metadata';if(i===0)v.classList.add('on');
+ document.getElementById('stickV').appendChild(v);media.push(v)}
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;media.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i)v.play().catch(()=>{})})}}),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.si').forEach(el=>so.observe(el));
+const st=document.getElementById('stick'),sv=document.getElementById('stickV');
+if(st){const M=8;
+ st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;sv.style.transform=`rotateY(${x*M}deg) rotateX(${-y*M}deg)`});
+ st.addEventListener('mouseleave',()=>{sv.style.transform=''})}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.bi').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

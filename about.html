@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us | Marcout</title>
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.aura{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(40vw 30vw at 95% 0%,#E9DDFF 0,transparent 70%),
+ radial-gradient(35vw 30vw at 0% 30%,#FFE1EA 0,transparent 70%),
+ radial-gradient(35vw 30vw at 100% 60%,#FFE6D2 0,transparent 70%),
+ radial-gradient(30vw 25vw at 20% 100%,#E4E9FF 0,transparent 70%)}
+.aura::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:160px 160px;opacity:.35;mask:linear-gradient(#000,transparent 70%)}
+header{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:600;font-size:17px;letter-spacing:-.04em}.logo span{font-weight:400}
+.pill{display:flex;align-items:center;gap:4px;padding:5px;border-radius:30px;background:rgba(232,232,236,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pill a.l{padding:10px 16px;font-size:14px;border-radius:20px;transition:background .2s}
+.pill a.l:hover{background:#fff}
+sup{font-size:9px;color:var(--mut);margin-left:3px;vertical-align:super}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:24px;background:var(--cta);color:#fff;font-size:15px;font-weight:500;box-shadow:0 6px 18px -6px rgba(37,48,220,.6),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.sm{padding:11px 20px;font-size:14px}
+.btn.ghost{background:#E8E8EC;color:var(--ink);box-shadow:none}
+.logo img{height:22px;width:auto;display:block}
+@media(max-width:760px){.pill a.l{display:none}}
+
+.page-hero{padding:170px 0 80px}
+.page-hero .tag{display:inline-block;background:#2A2A2E;color:#fff;font-size:12px;padding:5px 12px;border-radius:20px;margin-bottom:22px}
+.page-hero h1{font-size:clamp(36px,5.4vw,64px);font-weight:400;letter-spacing:-.06em;line-height:1.05;margin:0 0 24px;max-width:18ch}
+.page-hero p{max-width:640px;color:var(--mut);font-size:16px;line-height:1.6;margin:0}
+
+.about-intro{padding:0 0 100px}
+.about-intro p{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.04em;line-height:1.4;max-width:800px;margin:0 0 30px;color:var(--ink2)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 100px}
+.stats div{border-top:1px solid var(--line);padding-top:14px}
+.stats b{display:block;font-size:clamp(34px,4vw,52px);font-weight:400;letter-spacing:-.06em}
+.stats span{color:var(--mut);font-size:14px}
+
+.team-section{padding:0 0 120px}
+.team-section h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 50px;text-wrap:balance}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.team .ph{width:100%;aspect-ratio:4/5;border-radius:16px;object-fit:cover;display:block;background:#EDEDF0}
+.team h4{margin:12px 0 0;font-weight:500;font-size:16px;letter-spacing:-.03em}
+.team small{color:var(--mut)}
+
+.values{padding:0 0 120px}
+.values h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 50px}
+.val-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.val-grid div{border-top:1px solid var(--line);padding-top:20px}
+.val-grid h3{font-size:20px;font-weight:500;letter-spacing:-.03em;margin:0 0 8px}
+.val-grid p{color:var(--mut);font-size:14px;margin:0;line-height:1.5}
+
+.cta{text-align:center;padding:120px 0 140px}
+.cta h2{font-size:clamp(38px,6vw,76px);font-weight:400;letter-spacing:-.07em;line-height:1.05;color:var(--ink2);margin:0 0 14px}
+.cta p{color:var(--mut);margin:0 0 30px}
+
+footer{border-top:1px solid var(--line);padding:50px 0 30px;font-size:14px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:30px}
+footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer a{display:block;margin-bottom:8px}
+.big{font-size:clamp(64px,17vw,240px);font-weight:600;letter-spacing:-.08em;line-height:.8;margin-top:60px;color:#EDEDF0;text-align:center;user-select:none}
+.copy{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:20px;flex-wrap:wrap;gap:8px}
+
+.bi{opacity:0;filter:blur(10px);transform:translateY(20px);transition:all .9s cubic-bezier(.2,.7,.2,1)}.bi.in{opacity:1;filter:none;transform:none}
+
+@media(max-width:767px){
+ .page-hero{padding:120px 0 50px}
+ .page-hero h1{font-size:clamp(28px,8vw,42px)}
+ .about-intro p{font-size:clamp(18px,5vw,22px)}
+ .stats{grid-template-columns:1fr;gap:14px}
+ .team{grid-template-columns:repeat(2,1fr);gap:14px}
+ .val-grid{grid-template-columns:1fr;gap:20px}
+ .cta{padding:70px 0 90px}
+ .cta h2{font-size:clamp(30px,9vw,48px)}
+ .fg{grid-template-columns:1fr;gap:24px}
+ .big{font-size:clamp(48px,16vw,120px);margin-top:40px}
+}
+@media(min-width:768px) and (max-width:1024px){
+ .team{grid-template-columns:repeat(2,1fr)}
+ .val-grid{grid-template-columns:repeat(2,1fr)}
+ .fg{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="aura"></div>
+
+<header><div class="wrap nav">
+  <a href="index.html" class="logo"><img src="assets/brand/logo.png" alt="Marcout"></a>
+  <nav class="pill">
+    <a class="l" href="about.html">About us<sup>01</sup></a>
+    <a class="l" href="index.html#work">Case Studies<sup>02</sup></a>
+    <a class="l" href="services.html">Services<sup>03</sup></a>
+    <a class="l" href="index.html#lab">Lab<sup>04</sup></a>
+    <a class="btn sm" href="contact.html">Book a call</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="wrap page-hero">
+  <span class="tag">About us</span>
+  <h1>One team. Five years. <span class="serif">Still obsessed with every rupee.</span></h1>
+  <p>Marcout is a performance marketing agency helping luxury fashion, fine jewellery, and fragrance brands grow through data-driven marketing, high-converting websites, and search-first strategy.</p>
+</section>
+
+<section class="wrap about-intro bi">
+  <p>We blend creative, data and commerce. Campaign after campaign, our team shapes how luxury labels grow online, for brands who care about every detail as much as we do.</p>
+  <p>Every rupee we spend is tracked, tested and accountable. Working with 30+ brands across fashion, jewellery and fragrance, we've learnt what makes premium customers buy.</p>
+</section>
+
+<section class="wrap bi">
+  <div class="stats">
+    <div><b>30+</b><span>Brands scaled</span></div>
+    <div><b>5+</b><span>Years in the industry</span></div>
+    <div><b>10+</b><span>ROAS achieved</span></div>
+  </div>
+</section>
+
+<section class="wrap team-section">
+  <h2 class="bi">Our <span class="serif">Leadership</span></h2>
+  <div class="team" id="team"></div>
+</section>
+
+<section class="wrap values">
+  <h2 class="bi">What drives <span class="serif">us</span></h2>
+  <div class="val-grid bi">
+    <div>
+      <h3>Performance first</h3>
+      <p>We only take on brands where we can deliver real growth. Every campaign is built around ROAS and revenue, never vanity metrics.</p>
+    </div>
+    <div>
+      <h3>Craft matters</h3>
+      <p>From store design to ad creatives, we obsess over the details because luxury customers notice everything.</p>
+    </div>
+    <div>
+      <h3>Full accountability</h3>
+      <p>Every rupee is tracked, tested and accountable. Weekly reporting, transparent dashboards, and honest conversations.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap cta">
+  <h2 class="bi">Got a brand<br><span class="serif">to scale?</span></h2>
+  <p class="bi">Let's talk about your brand and how we can grow it. A free 25-minute audit call, no pressure.</p>
+  <a class="btn" href="contact.html">Book a free call</a>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><a href="index.html" class="logo"><img src="assets/brand/logo.png" alt="Marcout"></a><p style="color:var(--mut);max-width:280px">Performance marketing, Shopify development and SEO for luxury brands.</p></div>
+    <div><h5>Studio</h5><a href="about.html">About us</a><a href="index.html#work">Case studies</a><a href="index.html#lab">Lab</a><a href="#">Blogs</a></div>
+    <div><h5>Services</h5><a href="services.html">Performance</a><a href="services.html">Web & Shopify</a><a href="services.html">SEO</a><a href="services.html">Social</a></div>
+    <div><h5>Contact</h5><a href="mailto:pardeep@marcout.com">pardeep@marcout.com</a><a href="tel:+919811419605">+91 98114 19605</a><span style="color:var(--mut)">Fourth Floor, 419A, Arcadia, South City II, Sector 49, Gurugram, Haryana 122001</span></div>
+  </div>
+  <div class="big">marcout</div>
+  <div class="copy"><span>&copy; 2026 Marcout. All rights reserved.</span><span>Shopify &middot; Meta &middot; Google Ads &middot; Interakt partners</span></div>
+</div></footer>
+
+<script>
+const A='assets/';
+const TM=[['Pardeep Dehmiwal','Founder','pardeep'],['Harsh Jha','SEO Lead','harsh'],['Akhil','Web Developer','akhil'],['Savi','Graphic Designer','savi']];
+document.getElementById('team').innerHTML=TM.map(([n,r,f])=>`<div class="bi"><img class="ph" src="${A}team/${f}.webp" alt="${n}" loading="lazy"><h4>${n}</h4><small>${r}</small></div>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.bi').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
