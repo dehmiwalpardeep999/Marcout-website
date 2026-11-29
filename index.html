@@ -94,17 +94,18 @@ h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-hei
 .quote{padding:130px 0;max-width:720px}
 .quote p{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.04em;line-height:1.4;margin:0 0 26px}
 .who{display:flex;gap:12px;align-items:center;font-size:14px}.who i{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#FFD9C2,#D9CCFF)}.who small{display:block;color:var(--mut)}
-/* lab — microdose style: centered text + image grid behind */
-.lab{position:relative;padding:140px 0;overflow:hidden}
-.lab-inner{position:relative;display:flex;flex-direction:column;align-items:center}
-.lab .c{position:relative;z-index:2;text-align:center;padding:0 16px;margin-bottom:60px}
-.lab h2{margin:0 0 8px;font-size:clamp(26px,3.2vw,38px);font-weight:400;letter-spacing:-.05em}
+/* lab — floating planes with parallax (microdose style) */
+.lab{position:relative;height:300vh}
+.lab-stage{position:sticky;top:0;height:100vh;overflow:clip;display:grid;place-items:center}
+.lab .c{position:relative;z-index:2;text-align:center;padding:0 16px}
+.lab h2{margin:0 0 8px;font-size:clamp(26px,3vw,34px);font-weight:400;letter-spacing:-.05em}
 .lab .c p{color:var(--mut);margin:0 0 26px;font-size:15px}
-.lab-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;width:100%;max-width:1240px;padding:0 max(5vw,16px)}
-.lab-grid img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:14px;display:block;background:#EDEDF0;transition:transform .4s ease,box-shadow .4s ease;box-shadow:0 4px 20px -8px rgba(12,21,42,.12)}
-.lab-grid img:hover{transform:translateY(-4px);box-shadow:0 12px 32px -10px rgba(12,21,42,.2)}
-@media(max-width:1000px){.lab-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){.lab-grid{grid-template-columns:repeat(2,1fr);gap:10px}.lab{padding:80px 0}}
+.lab-media{position:absolute;inset:0;perspective:1050px;transform-style:preserve-3d;z-index:1;pointer-events:none}
+.plane{position:absolute;left:50%;top:50%;width:clamp(178px,19vw,300px);aspect-ratio:1.58;border-radius:14px;overflow:hidden;background:#fff;visibility:hidden;opacity:0;will-change:transform,opacity;
+ box-shadow:0 1px 2px rgba(14,15,43,.08),0 18px 48px rgba(66,39,92,.08),0 0 0 1px rgba(25,23,27,.03)}
+.plane.w{width:clamp(214px,23vw,360px)}
+.plane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px}
+.plane .pb{inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);filter:blur(5px);transform:scale(1.035)}
 /* services dark — microdose capabilities layout */
 .svc{background:var(--dark);color:#fff;padding:120px 0 130px;border-radius:0}
 .svc .tag{background:#2E2E33}
@@ -259,9 +260,9 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 </section>
 
 <section class="lab" id="lab">
-  <div class="lab-inner">
-    <div class="c bi"><h2>Ready for another dose?</h2><p>Visit the Marcout Creative Lab<sup>&reg;</sup> to explore more of our recent work</p><a class="btn ghost" href="#lab">Enter the Lab</a></div>
-    <div class="lab-grid bi" id="labGrid"></div>
+  <div class="lab-stage">
+    <div class="c"><h2>Ready for another dose?</h2><p>Visit the Marcout Creative Lab<sup>&reg;</sup> to explore more of our recent work</p><a class="btn ghost" href="#lab">Enter the Lab</a></div>
+    <div class="lab-media" id="labMedia"></div>
   </div>
 </section>
 
@@ -322,9 +323,9 @@ const spans=[...document.querySelectorAll('.rv span')];
 /* projects: [name, category, folder-number] */
 const P=[['Papa Don\'t Preach','Fashion · Shopify, Performance'],['Agashe','Fashion · Web, Performance'],['Feb06','Fashion · Performance, Social'],['Ding','Brand · SEO, Performance']];
 $('#projects').innerHTML=P.map(([n,t],i)=>{const k=String(i+1).padStart(2,'0');return `<a class="card bi" href="#work"><div class="vis"><img class="cov" src="${A}projects/project-${k}.webp" alt="${n}" loading="lazy"><img class="plogo" src="${A}projects/project-${k}-logo.svg" alt=""><em>View case ↗</em></div><h3>${n}</h3><p>${t}</p></a>`}).join('');
-/* lab image grid */
+/* lab floating planes */
 const LAB=Array.from({length:10},(_,i)=>`${A}lab/lab-${String(i+1).padStart(2,'0')}.webp`);
-$('#labGrid').innerHTML=LAB.map(s=>`<img src="${s}" alt="" loading="lazy">`).join('');
+$('#labMedia').innerHTML=LAB.map((s,i)=>`<figure class="plane${i%2?'':' w'}" style="margin:0"><img class="ps" src="${s}" alt="" loading="lazy"><img class="pb" src="${s}" alt="" aria-hidden="true" loading="lazy"></figure>`).join('');
 /* services */
 const S=[['Performance Marketing','Paid media built around ROAS and revenue, not vanity metrics. We plan, launch and scale campaigns that turn spend into sales.',['Meta Ads','Google Ads & Shopping','Creative strategy & testing','Audience & funnel planning','Tracking, pixels & attribution','Weekly reporting']],
 ['Website Design & Development','Conversion-focused Shopify stores that look as premium as the products they sell.',['Shopify theme customisation','Custom Liquid sections','UI/UX & store design','Product data & catalogue setup','Speed & CRO optimisation','App & WhatsApp integrations']],
@@ -377,6 +378,32 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 /* ---- Lab: 3D depth collage (pinned stage, cards fly toward camera) ---- */
 if(window.gsap&&window.ScrollTrigger){
 gsap.registerPlugin(ScrollTrigger);
+/* ---- Lab: 3D depth collage (pinned stage, cards fly toward camera) ---- */
+const lab=$('#lab'),planes=[...document.querySelectorAll('#labMedia .plane')];
+const L={
+ d:[[-.38,-.32,.13,.78,.015,.22,.34,-120,900,.91,1.08,.05,.18,-1.1],[-.11,-.43,.19,.91,.045,.30,.40,-240,1160,.96,1.16,.14,.12,.8],[.23,-.34,.16,.84,.025,.25,.36,-180,1040,.90,1.12,.02,.22,.6],[.47,-.19,.28,.94,.07,.35,.47,-80,820,.94,1.06,.18,.16,-.8],[-.48,.02,.22,.88,.055,.31,.43,-220,1140,.92,1.18,.09,.20,.9],[.41,.07,.31,.97,.085,.39,.51,-100,920,.95,1.09,.22,.14,-.5],[-.39,.32,.18,.82,.018,.24,.37,-200,1080,.90,1.14,.04,.25,-.7],[-.10,.42,.34,.98,.095,.42,.53,-60,840,.96,1.07,.16,.13,.7],[.20,.37,.24,.92,.06,.34,.46,-260,1170,.92,1.17,.11,.21,-.6],[.48,.31,.29,.95,.078,.37,.49,-140,1000,.91,1.11,.07,.17,.8]],
+ t:[[-.38,-.32,.13,.80,.015,.22,.34,-110,840,.92,1.08,.05,.18,-1],[-.08,-.42,.20,.92,.045,.30,.40,-210,1050,.96,1.15,.14,.12,.7],[.30,-.34,.16,.86,.025,.25,.36,-160,960,.90,1.12,.02,.22,.5],[.48,-.05,.28,.95,.07,.35,.47,-70,780,.94,1.06,.18,.16,-.7],[-.48,.08,.22,.90,.055,.31,.43,-190,1030,.92,1.17,.09,.20,.8],[.34,.18,.31,.97,.085,.39,.51,-90,850,.95,1.09,.22,.14,-.5],[-.32,.36,.18,.84,.018,.24,.37,-180,990,.90,1.14,.04,.25,-.6],[.12,.42,.34,.98,.095,.42,.53,-60,800,.96,1.07,.16,.13,.6]],
+ m:[[-.34,-.35,.14,.78,.015,.24,.36,-90,600,.92,1.07,.05,.20,-.8],[.31,-.38,.22,.90,.05,.33,.44,-180,840,.96,1.15,.14,.13,.7],[-.52,.02,.18,.84,.028,.28,.40,-140,750,.90,1.12,.02,.24,.6],[.52,.04,.29,.95,.075,.39,.51,-70,580,.94,1.06,.18,.16,-.6],[-.29,.36,.24,.89,.058,.35,.47,-170,820,.91,1.16,.09,.22,-.7],[.30,.37,.33,.97,.09,.42,.54,-90,680,.95,1.09,.16,.14,.6]]};
+const c01=v=>Math.max(0,Math.min(1,v)),rng=(v,a,b)=>b<=a?(v>=b?1:0):c01((v-a)/(b-a)),mix=(a,b,p)=>a+(b-a)*p;
+const eQ=v=>1-(1-v)**2,eC=v=>1-(1-v)**3,sm=v=>v*v*(3-2*v);
+let lay,xs,ys,cur=0,tgt=0,on=false;
+const measure=()=>{const W=innerWidth,H=innerHeight,mob=W<768;lay=mob?L.m:W<1180?L.t:L.d;
+ xs=(mob?W:Math.min(W,1600))*(mob?.72:.75);ys=Math.min(H,mob?900:960)*(mob?.74:.78);
+ planes.forEach((p,i)=>p.style.display=lay[i]?'block':'none')};
+const render=pr=>{cur=c01(pr);planes.forEach((p,i)=>{const l=lay[i];if(!l)return;
+ const [x,y,s,e,r0,r1,sp,z0,z1,k0,k1,lag,sp0,rot]=l;
+ const tr=rng(cur,s,e),rev=eQ(rng(cur,r0,r1)),ent=sm(rng(cur,r0,r0+.12)),ex=eC(rng(tr,.92,1)),spr=eQ(rng(cur,r0,sp)),ps=mix(sp0,1,spr);
+ gsap.set(p,{xPercent:-50,yPercent:-50,x:x*xs*ps,y:y*ys*ps,z:mix(z0,z1,tr),scale:mix(k0,k1,rng(tr,lag,1)),rotationZ:rot*(1-tr*.55),visibility:cur>=r0?'visible':'hidden',opacity:ent*(1-ex),force3D:true});
+ p.querySelector('.pb').style.opacity=1-rev})};
+const step=()=>{const d=tgt-cur,b=1-Math.pow(1-(innerWidth<768?.15:.11),Math.min(3,gsap.ticker.deltaRatio(60)));
+ if(Math.abs(d)<1e-4){render(tgt);gsap.ticker.remove(step);on=false;return}render(cur+d*b)};
+const go=()=>{if(!on){on=true;gsap.ticker.add(step)}};
+measure();render(0);
+ScrollTrigger.create({trigger:lab,start:()=>'top '+Math.max(0,Math.round((lab.offsetHeight-innerHeight)*.2))+'px',end:'bottom bottom',invalidateOnRefresh:true,
+ onUpdate:self=>{tgt=rng(self.progress,0,.9);go()},
+ onRefresh:self=>{measure();tgt=cur=rng(self.progress,0,.9);render(cur)},
+ onLeave:()=>{tgt=cur=1;render(1)},onLeaveBack:()=>{tgt=cur=0;render(0)}});
+addEventListener('resize',()=>{measure();render(cur);ScrollTrigger.refresh()});
 /* ---- Logo cycle (mobile row): 3 slots, 3s cycle, 0.2s stagger, blur swap ---- */
 const slots=[...document.querySelectorAll('#logoCycle span')];
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -388,6 +415,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();slots.forEach((el,i)=>gsap.delayedCall(i*.2,()=>cycle(el,i)))}},{rootMargin:'200px 0px'}).observe($('#logoCycle'));
 }else slots.forEach((el,i)=>{el.innerHTML=logoImg(BR[i]);el.style.opacity=1});
 
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){planes.forEach((p,i)=>{const l=lay[i];if(!l)return;gsap.set(p,{xPercent:-50,yPercent:-50,x:l[0]*xs,y:l[1]*ys,z:-120,scale:.72,rotationZ:l[13],visibility:'visible',opacity:.4});p.querySelector('.pb').style.opacity=0})}
 }
 /* preloader — microdose style: chars blur-in, then slide up to reveal page */
 (function(){
