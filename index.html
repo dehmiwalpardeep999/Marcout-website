@@ -14,6 +14,15 @@
    COLOUR and TYPE: white + pastel aura, ink #19171B, cobalt CTA gradient; Geist + Instrument Serif
    LAYOUT: glass pill nav, left hero, marquee, reveal text, cards, dark services, logos, CTA, footer */
 :root{color-scheme:light;--bg:#fff;--ink:#19171B;--ink2:#0C152A;--mut:#6B6C71;--line:#E8E8EC;--soft:#F4F4F6;--dark:#111113;--cta:linear-gradient(#1935D9,#2F2BE2)}
+/* preloader */
+.preloader{position:fixed;inset:0;z-index:9999;background:var(--dark);display:flex;align-items:center;justify-content:center;transition:opacity .6s ease,visibility .6s ease}
+.preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+.preloader img{height:36px;width:auto;opacity:0;filter:brightness(0) invert(1);animation:logoIn 1.2s .2s ease forwards}
+.preloader .loader-line{position:absolute;bottom:40%;left:50%;transform:translateX(-50%);width:60px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
+.preloader .loader-line::after{content:"";position:absolute;inset:0;background:#fff;border-radius:2px;animation:lineLoad 1.4s .3s ease-in-out forwards;transform-origin:left;transform:scaleX(0)}
+@keyframes logoIn{0%{opacity:0;transform:translateY(12px) scale(.95)}50%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lineLoad{to{transform:scaleX(1)}}
+body.loading{overflow:hidden}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -97,21 +106,25 @@ h2{font-size:clamp(32px,4vw,48px);font-weight:400;letter-spacing:-.07em;line-hei
 .plane{position:absolute;left:50%;top:50%;width:clamp(178px,19vw,300px);aspect-ratio:1.58;border-radius:14px;overflow:hidden;background:#fff;visibility:hidden;opacity:0;will-change:transform,opacity;
  box-shadow:0 1px 2px rgba(14,15,43,.08),0 18px 48px rgba(66,39,92,.08),0 0 0 1px rgba(25,23,27,.03)}
 .plane.w{width:clamp(214px,23vw,360px)}
-/* services dark */
-.svc{background:var(--dark);color:#fff;padding:110px 0;border-radius:0}
-.svc h2{color:#fff}.svc .tag{background:#2E2E33}
-.svc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px}
+/* services dark — microdose capabilities layout */
+.svc{background:var(--dark);color:#fff;padding:120px 0 130px;border-radius:0}
+.svc .tag{background:#2E2E33}
+.svc h2{color:#fff;font-size:clamp(32px,4.2vw,52px);font-weight:400;letter-spacing:-.06em;line-height:1.08;margin:0 0 70px;max-width:16ch}
+.svc-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:start}
 @media(max-width:860px){.svc-g{grid-template-columns:1fr}.stick{display:none}}
-.si{padding:40px 0;border-top:1px solid #26262B}
-.si .n{font-size:13px;color:#77777F}.si h3{font-size:28px;font-weight:400;letter-spacing:-.05em;margin:8px 0 12px}
-.si p{color:#9A9AA2;margin:0 0 20px;max-width:440px;font-size:15px}
-.si ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.si li::before{content:"✓";margin-right:10px}
-.stick{position:sticky;top:110px;height:min(560px,75vh);border-radius:18px;background:linear-gradient(160deg,#EEF0F6,#C9CEDB);display:grid;place-items:center;overflow:hidden}
+.si{padding:44px 0;border-top:1px solid rgba(255,255,255,.08)}
+.si:last-child{padding-bottom:0}
+.si .n{font-size:13px;color:rgba(255,255,255,.35);font-weight:500;letter-spacing:.02em}
+.si h3{font-size:clamp(22px,2.4vw,30px);font-weight:400;letter-spacing:-.04em;margin:10px 0 14px}
+.si p{color:rgba(255,255,255,.5);margin:0 0 22px;max-width:440px;font-size:15px;line-height:1.6}
+.si ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;font-size:14px;color:rgba(255,255,255,.7)}
+.si li::before{content:"\2713";margin-right:10px;color:rgba(255,255,255,.35)}
+.stick{position:sticky;top:110px;height:min(600px,78vh);border-radius:20px;background:linear-gradient(160deg,#1C1C20,#28282E);display:grid;place-items:center;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
 .stick{perspective:1200px}
-.sv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out}
-.sv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
-.sv video.on{opacity:1}
-.stick label{position:absolute;bottom:20px;left:20px;color:#0C152A;font-size:13px}
+.sv{position:absolute;inset:0;border-radius:inherit;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out}
+.sv video,.sv img.svc-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+.sv video.on,.sv img.svc-poster.on{opacity:1}
+.stick .svc-label{position:absolute;bottom:20px;left:24px;color:rgba(255,255,255,.4);font-size:12px;font-weight:500;letter-spacing:.03em}
 /* about */
 .about{padding:130px 0}
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -199,7 +212,11 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bi{opacity:1;filter:none;transform:none}}
 </style>
 </head>
-<body>
+<body class="loading">
+<div class="preloader" id="preloader">
+  <img src="assets/brand/logo.png" alt="Marcout">
+  <div class="loader-line"></div>
+</div>
 <div class="aura"></div>
 <div class="ticks" id="ticks"></div>
 
@@ -254,10 +271,10 @@ footer h5{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--mut)}footer
 
 <section class="svc" id="services" data-theme-dark><div class="wrap">
   <span class="tag">Services</span>
-  <h2 class="bi">Capabilities that<br>scale with you</h2>
+  <h2 class="bi">Capabilities that scale<br><span class="serif" style="color:rgba(255,255,255,.7)">with your vision.</span></h2>
   <div class="svc-g">
     <div id="svcList"></div>
-    <div class="stick" id="stick"><div class="sv" id="stickV"></div></div>
+    <div class="stick" id="stick"><div class="sv" id="stickV"></div><span class="svc-label" id="svcLabel">01 / Performance Marketing</span></div>
   </div>
 </div></section>
 
@@ -349,7 +366,9 @@ new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){lgEl.classList.add('i
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.bi').forEach(el=>io.observe(el));
 const vids=[...document.querySelectorAll('#stickV video')];
-const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;vids.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i)v.play().catch(()=>{})})}}),{rootMargin:'-45% 0px -45% 0px'});
+const svcLabel=$('#svcLabel');
+const svcNames=S.map(([h],i)=>`0${i+1} / ${h}`);
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=+e.target.dataset.i;vids.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j===i)v.play().catch(()=>{})});if(svcLabel)svcLabel.textContent=svcNames[i]||''}}),{rootMargin:'-45% 0px -45% 0px'});
 /* service video: 3D tilt on hover */
 {const st=$('#stick'),sv=$('#stickV'),M=8;
  st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=(e.clientY-r.top)/r.height*2-1;sv.style.transform=`rotateY(${x*M}deg) rotateX(${-y*M}deg)`});
@@ -401,6 +420,8 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){planes.forEach((p,i)=>{const l=lay[i];if(!l)return;gsap.set(p,{xPercent:-50,yPercent:-50,x:l[0]*xs,y:l[1]*ys,z:-120,scale:.72,rotationZ:l[13],visibility:'visible',opacity:.4});p.querySelector('.pb').style.opacity=0})}
 }
+/* preloader */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('preloader').classList.add('done');document.body.classList.remove('loading')},1800)});
 }</script>
 </body>
 </html>
